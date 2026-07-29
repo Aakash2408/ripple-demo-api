@@ -1,0 +1,38 @@
+openapi: "3.0.3"
+info:
+  title: Users API
+  version: "1.0.0"
+  description: User management service
+paths:
+  /users:
+    post:
+      summary: Create a new user
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+              properties:
+                name:
+                  type: string
+                  description: User's full name
+                email:
+                  type: string
+                  format: email
+                  description: User's email address
+                age:
+                  type: integer
+                  description: User's age (optional)
+      responses:
+        "201":
+          description: User created successfully
+    get:
+      summary: List all users
+      responses:
+        "200":
+          description: List of users
